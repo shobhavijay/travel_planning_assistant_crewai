@@ -1,0 +1,49 @@
+---
+research_attractions_and_costs:
+  description: |-
+    Research the top attractions in each destination from {places_to_visit}. For each attraction, gather the following information:
+    1. Name and description of the attraction
+    2. Entrance fees or costs for {number_of_people} people
+    3. Estimated time needed to visit
+    4. Best times to visit (opening hours, peak/off-peak recommendations)
+    5. Any special requirements or booking needs
+    6. Brief description of what makes it worth visiting
+
+    Focus on finding a mix of must-see famous attractions and valuable lesser-known gems. Provide accurate and current pricing information.
+  expected_output: |-
+    A comprehensive research report organized by destination with the following structure for each place in {places_to_visit}:
+
+    **[DESTINATION NAME]**
+    - **Top 5-7 Attractions** (mix of famous and hidden gems):
+      * Attraction Name: [Brief description]
+      * Cost for {number_of_people} people: $[amount]
+      * Time needed: [duration]
+      * Best visit times: [hours/recommendations]
+      * Special notes: [booking requirements, tips]
+
+    Include total estimated attraction costs per destination and overall trip attraction budget.
+  agent: travel_attractions_research_specialist
+create_travel_itinerary_plan:
+  description: |-
+    Based on the attractions research provided, create a detailed {number_of_days}-day travel itinerary plan. Your responsibilities include:
+
+    1. Research travel times and transportation options between each destination in {places_to_visit}
+    2. Calculate realistic travel durations (including transportation method recommendations)
+    3. Organize the attractions into a logical daily schedule that minimizes travel time
+    4. Account for meals, rest periods, and travel fatigue
+    5. Provide day-by-day breakdown with suggested timing for each activity
+    6. Include backup options in case of weather or other issues
+    7. Estimate total daily costs including attractions and transportation
+
+    Create a practical plan that maximizes the travel experience within the {number_of_days} days available.
+  expected_output: "A complete {number_of_days}-day travel itinerary formatted as
+    follows:\n\n**TRIP OVERVIEW**\n- Total estimated cost per person: $[amount]\n-
+    Transportation recommendations between cities\n- Best travel route order\n\n**DAY-BY-DAY
+    ITINERARY**\n**Day X: [Location] - [Theme/Focus]**\n- Morning (9:00-12:00): [Activity]
+    - $[cost]\n- Afternoon (1:00-5:00): [Activity] - $[cost] \n- Evening (6:00-9:00):
+    [Activity] - $[cost]\n- Travel time to next location: [duration]\n- Daily total
+    cost: $[amount]\n\nInclude backup options for rainy days, meal suggestions, and
+    practical travel tips for {number_of_people} travelers."
+  agent: travel_itinerary_planning_specialist
+  context:
+  - research_attractions_and_costs
